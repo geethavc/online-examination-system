@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<a href="/admin/add">Add Question</a>
+<br><br>
+
+<table border="1">
+  <tr>
+    <th>Question</th>
+    <th>Action</th>
+  </tr>
+
+  <tr th:each="q : ${questions}">
+    <td th:text="${q.question}"></td>
+    <td>
+      <a th:href="@{/admin/delete/{id}(id=${q.id})}">Delete</a>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+<form action="/user/result" method="post">
+
+    <div th:each="q,stat : ${questions}">
+        <p><b th:text="${stat.count} + '. ' + ${q.question}"></b></p>
+
+        <input type="radio" th:name="'answer'+${stat.index}" th:value="A"> <span th:text="${q.optionA}"></span><br>
+        <input type="radio" th:name="'answer'+${stat.index}" th:value="B"> <span th:text="${q.optionB}"></span><br>
+        <input type="radio" th:name="'answer'+${stat.index}" th:value="C"> <span th:text="${q.optionC}"></span><br>
+        <input type="radio" th:name="'answer'+${stat.index}" th:value="D"> <span th:text="${q.optionD}"></span><br>
+
+        <hr>
+    </div>
+
+    <button type="submit">Submit Exam</button>
+</form>
+
+
+
+
+
